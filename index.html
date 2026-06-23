@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>入职流程总览 V2.0-2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #C39367 0%, #E9CDA5 100%);
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #7A4E2D 0%, #C39367 55%, #E9CDA5 100%);
+            color: #fff;
+            padding: 60px 50px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 44px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            color: #FFF3DE;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.28);
+        }
+        .header .meta {
+            font-size: 16px;
+            opacity: 0.92;
+        }
+        .header .version {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 25px;
+            border-radius: 25px;
+            margin-top: 18px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .content { padding: 50px; }
+        .toc {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 4px solid #C39367;
+        }
+        .toc h2 {
+            color: #7A4E2D;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .toc ol { padding-left: 25px; }
+        .toc li { margin: 8px 0; color: #555; }
+        h1 {
+            color: #7A4E2D;
+            font-size: 28px;
+            margin: 45px 0 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #C39367;
+        }
+        h2 {
+            color: #9A6841;
+            font-size: 22px;
+            margin: 35px 0 18px;
+        }
+        h3 {
+            color: #333;
+            font-size: 18px;
+            margin: 25px 0 15px;
+        }
+        p { margin: 12px 0; }
+        ul, ol { padding-left: 28px; margin: 18px 0; }
+        li { margin: 9px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th {
+            background: linear-gradient(135deg, #9A6841 0%, #C39367 100%);
+            color: #fff;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8e8e8;
+            vertical-align: top;
+        }
+        tr:nth-child(even) td { background: #f8f9fa; }
+        .callout {
+            border-radius: 12px;
+            padding: 22px 28px;
+            margin: 22px 0;
+            border-left: 4px solid #C39367;
+            background: #FFF4E6;
+        }
+        .callout.green {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+        .callout.yellow {
+            background: #fff8e1;
+            border-left-color: #ffc107;
+        }
+        .callout.purple {
+            background: #f3e5f5;
+            border-left-color: #9c27b0;
+        }
+        .flow {
+            margin: 25px 0 40px;
+        }
+        .flow-row {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 16px;
+            margin: 14px 0;
+            align-items: stretch;
+        }
+        .flow-stage {
+            background: linear-gradient(135deg, #9A6841 0%, #C39367 100%);
+            color: #fff;
+            border-radius: 10px;
+            padding: 18px 12px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .flow-detail {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 18px 22px;
+            border-left: 4px solid #C39367;
+        }
+        .parallel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .mini-card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .arrow {
+            text-align: center;
+            color: #C39367;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 6px 0;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #F7E4C7 0%, #E9CDA5 100%);
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .highlight.alt {
+            display: inline-block;
+            margin-top: 10px;
+            background: linear-gradient(120deg, #FFE08A 0%, #F59E7A 45%, #D8B4FE 100%);
+            color: #5B3218;
+        }
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #C39367, transparent);
+            margin: 55px 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 45px;
+            background: #f8f9fa;
+            color: #666;
+            font-style: italic;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>入职流程总览</h1>
+            <div class="meta">适用于香港保险中介人入职、考牌、挂牌及上牌安排</div>
+            <div class="version">V2.0-2026</div>
+        </div>
+
+        <div class="content">
+            <div class="toc">
+                <h2>目录</h2>
+                <ol>
+                    <li>流程总览</li>
+                    <li>图示化流程</li>
+                    <li>详细文字版流程</li>
+                    <li>关键时间线参考</li>
+                    <li>候选人注意事项</li>
+                </ol>
+            </div>
+
+            <h1>一、流程总览</h1>
+            <div class="callout">
+                <p><strong>适用对象：</strong>计划加入公司作为公司持牌业务代表的候选人。</p>
+            </div>
+            <ol>
+                <li>学习与考牌</li>
+                <li>入职资料线上填写</li>
+                <li>挂牌资料填写与签约</li>
+                <li>背景调查</li>
+                <li>保监上牌审批</li>
+                <li>获得有效牌照后参加保险公司内部培训</li>
+            </ol>
+
+            <h1>二、图示化流程</h1>
+            <div class="flow">
+                <div class="flow-row">
+                    <div class="flow-stage">起点</div>
+                    <div class="flow-detail">
+                        <strong>候选人确认入职意向</strong><br>
+                        判断是否已有卷一、卷三有效成绩。
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-row">
+                    <div class="flow-stage">阶段一<br>学习与考牌<br>约2-3周</div>
+                    <div class="flow-detail">
+                        <strong>适用于尚未通过卷一、卷三的候选人</strong><br>
+                        领取刷题网站和题库账号密码，自主学习、报名考试。考试结果当天公布。学习期间可同步填写基础入职信息。<br>
+                        <span class="highlight">已有卷一、卷三成绩者可跳过此阶段</span>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-row">
+                    <div class="flow-stage">阶段二<br>入职资料填写<br>审核约1-2个工作日</div>
+                    <div class="flow-detail">
+                        <strong>线上填写入职资料，行政审核约1-2个工作日</strong><br>
+                        提交身份证件、香港手机号码、常用邮箱、香港银行卡信息，并回答背景问题。
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-row">
+                    <div class="flow-stage">阶段三<br>挂牌资料填写与签约</div>
+                    <div class="flow-detail">
+                        <strong>挂牌资料与现场签约可同步进行</strong>
+                        <div class="parallel">
+                            <div class="mini-card">
+                                <strong>3.1 挂牌资料线上填写</strong><br>
+                                填写保监局完整问卷，约10分钟；行政审批约1-2个工作日。曾挂职人士需签署背景调查同意书。
+                            </div>
+                            <div class="mini-card">
+                                <strong>3.2 现场签约</strong><br>
+                                到公司一次，约1小时，签署代理合同及其他文件。可提前预约，无需等待挂牌审批完成。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-row">
+                    <div class="flow-stage">阶段四<br>背景调查<br>约2周</div>
+                    <div class="flow-detail">
+                        <strong>适用于前序曾在其他保险公司或经纪行挂牌的持牌代表</strong><br>
+                        保监局要求公司就该持牌代表向前司发起背景调查。曾挂职人士需签署背景调查同意书。<br>
+                        <span class="highlight alt">前序未在保司/经纪行挂牌的持牌代表可跳过此阶段</span>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-row">
+                    <div class="flow-stage">阶段五<br>保监上牌<br>约2-4周</div>
+                    <div class="flow-detail">
+                        <strong>等待保监局审批，约2-4周</strong><br>
+                        保持香港手机畅通，配合短信验证码；留意邮箱缴费通知并及时付款。
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-row">
+                    <div class="flow-stage">阶段六<br>获牌培训</div>
+                    <div class="flow-detail">
+                        <strong>获得有效牌照后成为持牌中介人</strong><br>
+                        随后参加保险公司安排的产品培训、合规培训等，按个人进度灵活安排。
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <h1>三、详细文字版流程</h1>
+
+            <h2>阶段一：学习与考牌</h2>
+            <p><strong>适用对象：</strong>尚未通过保险中介人资格考试卷一、卷三的候选人。</p>
+            <p><strong>预计时间：</strong>约2-3周，视个人学习进度及考试预约时间而定。</p>
+            <h3>操作要点</h3>
+            <ul>
+                <li>公司提供刷题网站及题库账号、密码。</li>
+                <li>候选人自行安排学习、刷题及报名考试。</li>
+                <li>考试结果通常于考试当天公布。</li>
+                <li>在学习和考牌期间，可同步线上填写入职基础信息，例如姓名、联系方式等，为下一阶段提前准备。</li>
+            </ul>
+            <div class="callout green">
+                <strong>跳过条件：</strong>如候选人已有卷一、卷三有效考试成绩，可跳过本阶段，直接进入阶段二。
+            </div>
+
+            <h2>阶段二：入职资料线上填写</h2>
+            <p><strong>适用对象：</strong>已具备卷一、卷三成绩，或已完成阶段一考试要求的候选人。</p>
+            <p><strong>预计时间：</strong>行政审核约1-2个工作日。</p>
+            <h3>操作要点</h3>
+            <ul>
+                <li>线上填写入职基础资料。</li>
+                <li>上传或提交所需电子版材料。</li>
+                <li>回答背景问题，例如是否曾有违规记录、纪律处分或其他需披露事项。</li>
+                <li>行政同事完成资料初审后，进入挂牌及签约阶段。</li>
+            </ul>
+            <h3>需提交材料</h3>
+            <table>
+                <tr>
+                    <th>类别</th>
+                    <th>非永久居民</th>
+                    <th>永久居民</th>
+                </tr>
+                <tr>
+                    <td>身份证件</td>
+                    <td>大陆身份证、香港身份证、港澳通行证</td>
+                    <td>香港身份证</td>
+                </tr>
+                <tr>
+                    <td>手机号码</td>
+                    <td>香港手机号码，用于接收验证码</td>
+                    <td>香港手机号码，用于接收验证码</td>
+                </tr>
+                <tr>
+                    <td>邮箱</td>
+                    <td>常用邮箱</td>
+                    <td>常用邮箱</td>
+                </tr>
+                <tr>
+                    <td>银行信息</td>
+                    <td>香港银行卡信息，用于佣金发放</td>
+                    <td>香港银行卡信息，用于佣金发放</td>
+                </tr>
+            </table>
+
+            <h2>阶段三：挂牌资料填写与签约</h2>
+            <div class="callout purple">
+                本阶段包含两个可并行推进的步骤：挂牌资料线上填写及现场签约。无需等待挂牌审批全部完成后才预约签约。
+            </div>
+
+            <h3>3.1 挂牌资料线上填写</h3>
+            <p><strong>预计填写时间：</strong>约10分钟。</p>
+            <p><strong>行政审批时间：</strong>约1-2个工作日。</p>
+            <ul>
+                <li>候选人线上填写保监局要求的完整问卷。</li>
+                <li>提交后由行政同事进行审批。</li>
+                <li>如候选人曾在其他保险公司或经纪行挂职，必须签署背景调查同意书。</li>
+                <li>背景调查将进入阶段四处理，可与挂牌资料填写和签约并行。</li>
+            </ul>
+
+            <h3>3.2 现场签约</h3>
+            <p><strong>预计时间：</strong>约1小时。</p>
+            <ul>
+                <li>候选人需到公司一次。</li>
+                <li>现场签署代理合同及其他相关文件。</li>
+                <li>可与挂牌资料填写及审批同步安排。</li>
+                <li>建议提前预约，减少整体等待时间。</li>
+            </ul>
+
+            <h2>阶段四：背景调查</h2>
+            <p><strong>预计时间：</strong>约2周，实际时间取决于保监局处理进度。</p>
+            <h3>适用对象</h3>
+            <ul>
+                <li>曾在其他保险公司或经纪行挂牌的持牌代表。</li>
+            </ul>
+            <p><span class="highlight alt">前序未在保司/经纪行挂牌的持牌代表可跳过此阶段</span></p>
+            <h3>操作要点</h3>
+            <ul>
+                <li>候选人需签署背景调查同意书。</li>
+                <li>保监局要求公司就该持牌代表向前司发起背景调查。</li>
+                <li>背景调查只能与挂牌资料填写和签约并行推进。</li>
+                <li>保监上牌必须等待背景调查完成且确认无问题后才可以进行。</li>
+            </ul>
+
+            <h2>阶段五：保监上牌审批</h2>
+            <p><strong>预计时间：</strong>约2-4周，实际时间取决于保监局处理速度。</p>
+            <h3>触发条件</h3>
+            <ul>
+                <li>挂牌资料完成。</li>
+                <li>背景调查完成，如适用。</li>
+                <li>签约及所需文件准备完成。</li>
+            </ul>
+            <h3>操作要点</h3>
+            <ul>
+                <li>保监局正式受理上牌申请后，进入审批等待期。</li>
+                <li>候选人需保持香港手机号码畅通，以便接收短信验证码。</li>
+                <li>如需登录系统确认资料或申请事项，应及时配合。</li>
+                <li>候选人需留意常用邮箱，保监局会发送缴费通知。</li>
+                <li>收到缴费通知后，应及时完成付款，通常可通过信用卡或转账处理。</li>
+            </ul>
+
+            <h2>阶段六：获得有效牌照及内部培训</h2>
+            <h3>完成标志</h3>
+            <ul>
+                <li>保监局正式发出有效牌照。</li>
+                <li>候选人成为持牌中介人。</li>
+            </ul>
+            <h3>后续安排</h3>
+            <ul>
+                <li>按保险公司安排参加产品培训、合规培训及其他必要内部培训。</li>
+                <li>培训时长视个人进度及公司安排而定。</li>
+                <li>培训可根据候选人实际情况灵活安排。</li>
+            </ul>
+
+            <h1>四、关键时间线参考</h1>
+            <table>
+                <tr>
+                    <th>阶段</th>
+                    <th>预计时间</th>
+                    <th>是否可并行</th>
+                </tr>
+                <tr>
+                    <td>学习与考牌</td>
+                    <td>约2-3周</td>
+                    <td>可同步填写基础入职信息</td>
+                </tr>
+                <tr>
+                    <td>入职资料线上填写及行政审核</td>
+                    <td>约1-2个工作日</td>
+                    <td>否，需先完成或具备考试成绩</td>
+                </tr>
+                <tr>
+                    <td>挂牌资料填写及行政审批</td>
+                    <td>填写约10分钟，审批约1-2个工作日</td>
+                    <td>可与现场签约并行</td>
+                </tr>
+                <tr>
+                    <td>背景调查，如适用</td>
+                    <td>约2周</td>
+                    <td>前序未在保司/经纪行挂牌者可跳过；只能与挂牌资料填写和签约并行</td>
+                </tr>
+                <tr>
+                    <td>现场签约</td>
+                    <td>约1小时</td>
+                    <td>可与挂牌流程并行</td>
+                </tr>
+                <tr>
+                    <td>保监上牌审批</td>
+                    <td>约2-4周</td>
+                    <td>主要为等待审批</td>
+                </tr>
+                <tr>
+                    <td>内部培训</td>
+                    <td>视个人进度</td>
+                    <td>获牌后安排</td>
+                </tr>
+            </table>
+
+            <h1>五、候选人注意事项</h1>
+            <div class="callout yellow">
+                <ul>
+                    <li>如已有卷一、卷三成绩，请提前准备成绩证明或相关记录，以便直接进入入职资料阶段。</li>
+                    <li>香港手机号码必须保持可用，后续验证码及系统确认可能会用到。</li>
+                    <li>常用邮箱需保持正常接收邮件，并及时查看保监局通知。</li>
+                    <li>香港银行卡信息用于佣金发放，应确保账户资料准确。</li>
+                    <li>如曾在其他保险公司或经纪行挂职，请提前说明，以便尽早启动背景调查。</li>
+                    <li>收到保监局缴费通知后，应尽快付款，避免影响上牌进度。</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            本文件用于候选人入职、考牌、挂牌及上牌流程说明，可根据公司实际行政要求更新。
+        </div>
+    </div>
+</body>
+</html>
